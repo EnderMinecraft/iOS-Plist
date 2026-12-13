@@ -19,22 +19,16 @@ struct HomeView: View {
 
     var body: some View {
         NavigationView {
-            ZStack(alignment: .bottom) {
-                VStack(spacing: 0) {
-                    statusBanner
+            VStack(spacing: 0) {
+                statusBanner
 
-                    PlistEditorView(
-                        title: document.fileName,
-                        nodeValue: $document.rootNode.value,
-                        onMutate: {
-                            document.hasUnsavedChanges = true
-                        }
-                    )
-                }
-
-                floatingLiquidGlassBar
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 10)
+                PlistEditorView(
+                    title: document.fileName,
+                    nodeValue: $document.rootNode.value,
+                    onMutate: {
+                        document.hasUnsavedChanges = true
+                    }
+                )
             }
             .navigationBarTitle(document.fileName, displayMode: .inline)
             .toolbar {
@@ -75,7 +69,6 @@ struct HomeView: View {
             }
         }
         .navigationViewStyle(StackNavigationViewStyle())
-        // Separate presentation anchors so SwiftUI never drops .sheet / .fileImporter / .fileExporter
         .background(
             Color.clear.fileImporter(
                 isPresented: $showingImporter,
@@ -136,39 +129,6 @@ struct HomeView: View {
         }
     }
 
-    private var floatingLiquidGlassBar: some View {
-        AdaptiveGlassBar {
-            HStack(spacing: 10) {
-                Button(action: { showingImporter = true }) {
-                    Label("Open", systemImage: "folder")
-                        .font(.system(size: 14, weight: .semibold))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                }
-                .foregroundColor(.primary)
-                .adaptiveGlassCapsule(interactive: true)
-
-                Button(action: { previewXML() }) {
-                    Label("XML", systemImage: "chevron.left.slash.chevron.right")
-                        .font(.system(size: 14, weight: .semibold))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                }
-                .foregroundColor(.primary)
-                .adaptiveGlassCapsule(interactive: true)
-
-                Button(action: { prepareExport(format: document.format) }) {
-                    Label("Export", systemImage: "square.and.arrow.up")
-                        .font(.system(size: 14, weight: .semibold))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                }
-                .foregroundColor(.accentColor)
-                .adaptiveGlassCapsule(interactive: true)
-            }
-        }
-    }
-
     private var statusBanner: some View {
         HStack(spacing: 10) {
             Picker("Format", selection: $document.format) {
@@ -184,21 +144,24 @@ struct HomeView: View {
 
             Spacer()
 
-            if document.hasUnsavedChanges {
-                Text("Edited")
-                    .font(.caption)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.orange)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.orange.opacity(0.15))
-                    .cornerRadius(6)
-            } else {
-                Text(document.rootNode.value.valueType.shortLabel)
-                    .font(.caption)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.secondary)
+            Group {
+                if document.hasUnsavedChanges {
+                    Text("Edited")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.orange)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                } else {
+                    Text(document.rootNode.value.valueType.shortLabel)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.secondary)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                }
             }
+            .adaptiveGlassCapsule()
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)

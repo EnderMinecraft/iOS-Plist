@@ -22,12 +22,7 @@ struct PlistEditorView: View {
             Section(header: searchHeader) {
                 contentRows
             }
-            // Extra bottom spacing so floating bar never covers last row
-            Section {
-                Color.clear
-                    .frame(height: 60)
-                    .listRowBackground(Color.clear)
-            }
+
         }
         .listStyle(InsetGroupedListStyle())
         .navigationBarTitle(title, displayMode: .inline)
