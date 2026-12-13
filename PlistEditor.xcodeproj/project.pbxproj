@@ -1,0 +1,367 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 55;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F60000000000C9 /* PlistEditorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000065 /* PlistEditorApp.swift */; };
+		A1B2C3D4E5F60000000000CB /* PlistNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000067 /* PlistNode.swift */; };
+		A1B2C3D4E5F60000000000CC /* PlistDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000068 /* PlistDocument.swift */; };
+		A1B2C3D4E5F60000000000CD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000069 /* HomeView.swift */; };
+		A1B2C3D4E5F60000000000CE /* PlistEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006A /* PlistEditorView.swift */; };
+		A1B2C3D4E5F60000000000CF /* PlistRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006B /* PlistRowView.swift */; };
+		A1B2C3D4E5F60000000000D0 /* NodeDetailEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006C /* NodeDetailEditorView.swift */; };
+		A1B2C3D4E5F60000000000D1 /* AddItemSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006D /* AddItemSheet.swift */; };
+		A1B2C3D4E5F60000000000D2 /* RawXMLPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006E /* RawXMLPreviewView.swift */; };
+		A1B2C3D4E5F60000000000D3 /* TypeBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006F /* TypeBadgeView.swift */; };
+		A1B2C3D4E5F60000000000D4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000070 /* Assets.xcassets */; };
+		A1B2C3D4E5F60000000000D5 /* PlistDocumentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000071 /* PlistDocumentTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1B2C3D4E5F6000000000033 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F600000000001E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F6000000000014;
+			remoteInfo = PlistEditor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F6000000000001 /* PlistEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlistEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000002 /* PlistEditorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.xctest; includeInIndex = 0; path = PlistEditorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000065 /* PlistEditorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistEditorApp.swift"; path = "PlistEditor/App/PlistEditorApp.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000066 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "PlistEditor/App/Info.plist"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000067 /* PlistNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistNode.swift"; path = "PlistEditor/Models/PlistNode.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000068 /* PlistDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistDocument.swift"; path = "PlistEditor/Models/PlistDocument.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000069 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "PlistEditor/Views/HomeView.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006A /* PlistEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistEditorView.swift"; path = "PlistEditor/Views/PlistEditorView.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006B /* PlistRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistRowView.swift"; path = "PlistEditor/Views/PlistRowView.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006C /* NodeDetailEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NodeDetailEditorView.swift"; path = "PlistEditor/Views/NodeDetailEditorView.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006D /* AddItemSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AddItemSheet.swift"; path = "PlistEditor/Views/AddItemSheet.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006E /* RawXMLPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RawXMLPreviewView.swift"; path = "PlistEditor/Views/RawXMLPreviewView.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006F /* TypeBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TypeBadgeView.swift"; path = "PlistEditor/Views/TypeBadgeView.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000070 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "PlistEditor/Assets.xcassets"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000071 /* PlistDocumentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistDocumentTests.swift"; path = "PlistEditorTests/PlistDocumentTests.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F6000000000029 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F600000000002C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F600000000000A = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000065 /* PlistEditorApp.swift */,
+				A1B2C3D4E5F6000000000066 /* Info.plist */,
+				A1B2C3D4E5F6000000000067 /* PlistNode.swift */,
+				A1B2C3D4E5F6000000000068 /* PlistDocument.swift */,
+				A1B2C3D4E5F6000000000069 /* HomeView.swift */,
+				A1B2C3D4E5F600000000006A /* PlistEditorView.swift */,
+				A1B2C3D4E5F600000000006B /* PlistRowView.swift */,
+				A1B2C3D4E5F600000000006C /* NodeDetailEditorView.swift */,
+				A1B2C3D4E5F600000000006D /* AddItemSheet.swift */,
+				A1B2C3D4E5F600000000006E /* RawXMLPreviewView.swift */,
+				A1B2C3D4E5F600000000006F /* TypeBadgeView.swift */,
+				A1B2C3D4E5F6000000000070 /* Assets.xcassets */,
+				A1B2C3D4E5F6000000000071 /* PlistDocumentTests.swift */,
+				A1B2C3D4E5F600000000000B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F600000000000B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000001 /* PlistEditor.app */,
+				A1B2C3D4E5F6000000000002 /* PlistEditorTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F6000000000014 /* PlistEditor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F600000000003F /* Build configuration list for PBXNativeTarget "PlistEditor" */;
+			buildPhases = (
+				A1B2C3D4E5F6000000000028 /* Sources */,
+				A1B2C3D4E5F6000000000029 /* Frameworks */,
+				A1B2C3D4E5F600000000002A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PlistEditor;
+			productName = PlistEditor;
+			productReference = A1B2C3D4E5F6000000000001 /* PlistEditor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1B2C3D4E5F6000000000015 /* PlistEditorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F6000000000042 /* Build configuration list for PBXNativeTarget "PlistEditorTests" */;
+			buildPhases = (
+				A1B2C3D4E5F600000000002B /* Sources */,
+				A1B2C3D4E5F600000000002C /* Frameworks */,
+				A1B2C3D4E5F600000000002D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B2C3D4E5F6000000000032 /* PBXTargetDependency */,
+			);
+			name = PlistEditorTests;
+			productName = PlistEditorTests;
+			productReference = A1B2C3D4E5F6000000000002 /* PlistEditorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F600000000001E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					A1B2C3D4E5F6000000000014 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					A1B2C3D4E5F6000000000015 = {
+						CreatedOnToolsVersion = 15.4;
+						TestTargetID = A1B2C3D4E5F6000000000014;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4E5F600000000003C /* Build configuration list for PBXProject "PlistEditor" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F600000000000A;
+			productRefGroup = A1B2C3D4E5F600000000000B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F6000000000014 /* PlistEditor */,
+				A1B2C3D4E5F6000000000015 /* PlistEditorTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F600000000002A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60000000000D4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F600000000002D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F6000000000028 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60000000000C9 /* PlistEditorApp.swift in Sources */,
+				A1B2C3D4E5F60000000000CB /* PlistNode.swift in Sources */,
+				A1B2C3D4E5F60000000000CC /* PlistDocument.swift in Sources */,
+				A1B2C3D4E5F60000000000CD /* HomeView.swift in Sources */,
+				A1B2C3D4E5F60000000000CE /* PlistEditorView.swift in Sources */,
+				A1B2C3D4E5F60000000000CF /* PlistRowView.swift in Sources */,
+				A1B2C3D4E5F60000000000D0 /* NodeDetailEditorView.swift in Sources */,
+				A1B2C3D4E5F60000000000D1 /* AddItemSheet.swift in Sources */,
+				A1B2C3D4E5F60000000000D2 /* RawXMLPreviewView.swift in Sources */,
+				A1B2C3D4E5F60000000000D3 /* TypeBadgeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F600000000002B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60000000000D5 /* PlistDocumentTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1B2C3D4E5F6000000000032 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F6000000000014 /* PlistEditor */;
+			targetProxy = A1B2C3D4E5F6000000000033 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F600000000003D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F600000000003E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F6000000000040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = PlistEditor/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000041 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = PlistEditor/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F6000000000043 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PlistEditor.app/PlistEditor";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000044 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PlistEditor.app/PlistEditor";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F600000000003C /* Build configuration list for PBXProject "PlistEditor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000003D /* Debug */,
+				A1B2C3D4E5F600000000003E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F600000000003F /* Build configuration list for PBXNativeTarget "PlistEditor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000000000040 /* Debug */,
+				A1B2C3D4E5F6000000000041 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F6000000000042 /* Build configuration list for PBXNativeTarget "PlistEditorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000000000043 /* Debug */,
+				A1B2C3D4E5F6000000000044 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A1B2C3D4E5F600000000001E /* Project object */;
+}

@@ -1,0 +1,58 @@
+name: Build and Test iOS App
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    name: Test & Build Unsigned IPA (iOS 14+)
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || true
+          xcodebuild -version
+
+      - name: Run Unit Tests (iOS Simulator)
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -E "iPhone (15|14|16)" | head -n 1 | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')
+          echo "Using Simulator UDID: $DEST"
+          xcodebuild test \
+            -project PlistEditor.xcodeproj \
+            -scheme PlistEditor \
+            -destination "platform=iOS Simulator,id=$DEST" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Unsigned Release App
+        run: |
+          xcodebuild build \
+            -project PlistEditor.xcodeproj \
+            -scheme PlistEditor \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/Build/Products/Release-iphoneos/PlistEditor.app build/Payload/
+          cd build
+          zip -qr PlistEditor-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlistEditor-unsigned-ipa
+          path: build/PlistEditor-unsigned.ipa
+          retention-days: 30
