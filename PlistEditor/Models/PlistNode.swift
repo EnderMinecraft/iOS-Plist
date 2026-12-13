@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UIKit
 
 enum PlistValueType: String, CaseIterable, Identifiable {
     case dictionary = "Dictionary"
@@ -33,8 +34,8 @@ enum PlistValueType: String, CaseIterable, Identifiable {
         case .string: return Color.green
         case .integer: return Color.orange
         case .real: return Color.pink
-        case .boolean: return Color.indigo
-        case .date: return Color.teal
+        case .boolean: return Color(UIColor.systemIndigo)
+        case .date: return Color(UIColor.systemTeal)
         case .data: return Color.gray
         }
     }
