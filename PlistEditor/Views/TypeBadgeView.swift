@@ -7,8 +7,8 @@ struct TypeBadgeView: View {
         Text(type.shortLabel)
             .font(.system(size: 11, weight: .semibold, design: .monospaced))
             .foregroundColor(type.badgeColor)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
+            .frame(width: 46, alignment: .center)
+            .padding(.vertical, 4)
             .background(type.badgeColor.opacity(0.14))
             .cornerRadius(6)
     }

@@ -3,6 +3,7 @@ import SwiftUI
 struct PlistRowView: View {
     let title: String
     let value: PlistValue
+    var showEditChevron: Bool = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -21,8 +22,16 @@ struct PlistRowView: View {
                     .lineLimit(1)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
+
+            if showEditChevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Color(.tertiaryLabel))
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 4)
+        .contentShape(Rectangle())
     }
 }

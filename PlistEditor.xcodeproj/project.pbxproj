@@ -19,6 +19,7 @@
 		A1B2C3D4E5F60000000000D3 /* TypeBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006F /* TypeBadgeView.swift */; };
 		A1B2C3D4E5F60000000000D4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000070 /* Assets.xcassets */; };
 		A1B2C3D4E5F60000000000D5 /* PlistDocumentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000071 /* PlistDocumentTests.swift */; };
+		A1B2C3D4E5F60000000000D6 /* LiquidGlassSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000072 /* LiquidGlassSupport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +48,7 @@
 		A1B2C3D4E5F600000000006F /* TypeBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TypeBadgeView.swift"; path = "PlistEditor/Views/TypeBadgeView.swift"; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000070 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "PlistEditor/Assets.xcassets"; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000071 /* PlistDocumentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlistDocumentTests.swift"; path = "PlistEditorTests/PlistDocumentTests.swift"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000072 /* LiquidGlassSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiquidGlassSupport.swift"; path = "PlistEditor/Views/LiquidGlassSupport.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,6 +83,7 @@
 				A1B2C3D4E5F600000000006D /* AddItemSheet.swift */,
 				A1B2C3D4E5F600000000006E /* RawXMLPreviewView.swift */,
 				A1B2C3D4E5F600000000006F /* TypeBadgeView.swift */,
+				A1B2C3D4E5F6000000000072 /* LiquidGlassSupport.swift */,
 				A1B2C3D4E5F6000000000070 /* Assets.xcassets */,
 				A1B2C3D4E5F6000000000071 /* PlistDocumentTests.swift */,
 				A1B2C3D4E5F600000000000B /* Products */,
@@ -204,6 +207,7 @@
 				A1B2C3D4E5F60000000000D1 /* AddItemSheet.swift in Sources */,
 				A1B2C3D4E5F60000000000D2 /* RawXMLPreviewView.swift in Sources */,
 				A1B2C3D4E5F60000000000D3 /* TypeBadgeView.swift in Sources */,
+				A1B2C3D4E5F60000000000D6 /* LiquidGlassSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,7 +278,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.3nderdev.plisteditor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -293,7 +297,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.3nderdev.plisteditor;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -307,7 +311,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditorTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.3nderdev.plisteditor.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -322,7 +326,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.trinhquanghuy.PlistEditorTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.3nderdev.plisteditor.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

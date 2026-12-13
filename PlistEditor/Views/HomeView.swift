@@ -1,29 +1,40 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+struct XMLPreviewItem: Identifiable {
+    let id = UUID()
+    let xmlText: String
+    let formatLabel: String
+}
+
 struct HomeView: View {
     @StateObject private var document = PlistDocumentStore()
 
     @State private var showingImporter: Bool = false
     @State private var showingExporter: Bool = false
     @State private var exportFile: ExportablePlistFile?
-    @State private var showingRawXML: Bool = false
-    @State private var rawXMLContent: String = ""
+    @State private var xmlPreviewItem: XMLPreviewItem?
     @State private var showingNewRootSheet: Bool = false
     @State private var alertMessage: String?
 
     var body: some View {
         NavigationView {
-            VStack(spacing: 0) {
-                statusBanner
+            ZStack(alignment: .bottom) {
+                VStack(spacing: 0) {
+                    statusBanner
 
-                PlistEditorView(
-                    title: document.fileName,
-                    nodeValue: $document.rootNode.value,
-                    onMutate: {
-                        document.hasUnsavedChanges = true
-                    }
-                )
+                    PlistEditorView(
+                        title: document.fileName,
+                        nodeValue: $document.rootNode.value,
+                        onMutate: {
+                            document.hasUnsavedChanges = true
+                        }
+                    )
+                }
+
+                floatingLiquidGlassBar
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 10)
             }
             .navigationBarTitle(document.fileName, displayMode: .inline)
             .toolbar {
@@ -64,43 +75,52 @@ struct HomeView: View {
             }
         }
         .navigationViewStyle(StackNavigationViewStyle())
-        .fileImporter(
-            isPresented: $showingImporter,
-            allowedContentTypes: [.propertyList, .xml, .data],
-            allowsMultipleSelection: false
-        ) { result in
-            handleImport(result)
-        }
-        .fileExporter(
-            isPresented: $showingExporter,
-            document: exportFile,
-            contentType: .propertyList,
-            defaultFilename: document.fileName
-        ) { result in
-            if case .failure(let error) = result {
-                alertMessage = error.localizedDescription
-            } else {
-                document.hasUnsavedChanges = false
+        // Separate presentation anchors so SwiftUI never drops .sheet / .fileImporter / .fileExporter
+        .background(
+            Color.clear.fileImporter(
+                isPresented: $showingImporter,
+                allowedContentTypes: [.propertyList, .xml, .data],
+                allowsMultipleSelection: false
+            ) { result in
+                handleImport(result)
             }
-        }
-        .sheet(isPresented: $showingRawXML) {
-            RawXMLPreviewView(xmlText: rawXMLContent, formatLabel: document.format.rawValue)
-        }
-        .actionSheet(isPresented: $showingNewRootSheet) {
-            ActionSheet(
-                title: Text("New Property List"),
-                message: Text("Choose the root container type."),
-                buttons: [
-                    .default(Text("Dictionary Root")) {
-                        resetDocument(root: .dictionary([]))
-                    },
-                    .default(Text("Array Root")) {
-                        resetDocument(root: .array([]))
-                    },
-                    .cancel()
-                ]
-            )
-        }
+        )
+        .background(
+            Color.clear.fileExporter(
+                isPresented: $showingExporter,
+                document: exportFile,
+                contentType: .propertyList,
+                defaultFilename: document.fileName
+            ) { result in
+                if case .failure(let error) = result {
+                    alertMessage = error.localizedDescription
+                } else {
+                    document.hasUnsavedChanges = false
+                }
+            }
+        )
+        .background(
+            Color.clear.sheet(item: $xmlPreviewItem) { item in
+                RawXMLPreviewView(xmlText: item.xmlText, formatLabel: item.formatLabel)
+            }
+        )
+        .background(
+            Color.clear.actionSheet(isPresented: $showingNewRootSheet) {
+                ActionSheet(
+                    title: Text("New Property List"),
+                    message: Text("Choose the root container type."),
+                    buttons: [
+                        .default(Text("Dictionary Root")) {
+                            resetDocument(root: .dictionary([]))
+                        },
+                        .default(Text("Array Root")) {
+                            resetDocument(root: .array([]))
+                        },
+                        .cancel()
+                    ]
+                )
+            }
+        )
         .alert(isPresented: Binding(
             get: { alertMessage != nil },
             set: { if !$0 { alertMessage = nil } }
@@ -113,6 +133,39 @@ struct HomeView: View {
         }
         .onOpenURL { url in
             loadFromURL(url)
+        }
+    }
+
+    private var floatingLiquidGlassBar: some View {
+        AdaptiveGlassBar {
+            HStack(spacing: 10) {
+                Button(action: { showingImporter = true }) {
+                    Label("Open", systemImage: "folder")
+                        .font(.system(size: 14, weight: .semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                }
+                .foregroundColor(.primary)
+                .adaptiveGlassCapsule(interactive: true)
+
+                Button(action: { previewXML() }) {
+                    Label("XML", systemImage: "chevron.left.slash.chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                }
+                .foregroundColor(.primary)
+                .adaptiveGlassCapsule(interactive: true)
+
+                Button(action: { prepareExport(format: document.format) }) {
+                    Label("Export", systemImage: "square.and.arrow.up")
+                        .font(.system(size: 14, weight: .semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                }
+                .foregroundColor(.accentColor)
+                .adaptiveGlassCapsule(interactive: true)
+            }
         }
     }
 
@@ -204,8 +257,8 @@ struct HomeView: View {
 
     private func previewXML() {
         do {
-            rawXMLContent = try document.rawXMLString()
-            showingRawXML = true
+            let xml = try document.rawXMLString()
+            xmlPreviewItem = XMLPreviewItem(xmlText: xml, formatLabel: document.format.rawValue)
         } catch {
             alertMessage = "Unable to render XML preview: \(error.localizedDescription)"
         }

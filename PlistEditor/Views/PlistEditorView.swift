@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct PlistEditorView: View {
     let title: String
@@ -20,6 +21,12 @@ struct PlistEditorView: View {
         List {
             Section(header: searchHeader) {
                 contentRows
+            }
+            // Extra bottom spacing so floating bar never covers last row
+            Section {
+                Color.clear
+                    .frame(height: 60)
+                    .listRowBackground(Color.clear)
             }
         }
         .listStyle(InsetGroupedListStyle())
@@ -157,14 +164,10 @@ struct PlistEditorView: View {
                     onMutate: onMutate
                 )
             ) {
-                PlistRowView(title: entry.key, value: entry.value)
+                PlistRowView(title: entry.key, value: entry.value, showEditChevron: false)
             }
             .contextMenu {
-                Button(action: {
-                    editingTarget = EditTarget(index: index, key: entry.key, value: entry.value)
-                }) {
-                    Label("Rename or Change Type", systemImage: "pencil")
-                }
+                dictionaryContextMenu(at: index, entry: entry)
             }
         } else if case .array = entry.value {
             NavigationLink(
@@ -174,22 +177,21 @@ struct PlistEditorView: View {
                     onMutate: onMutate
                 )
             ) {
-                PlistRowView(title: entry.key, value: entry.value)
+                PlistRowView(title: entry.key, value: entry.value, showEditChevron: false)
             }
             .contextMenu {
-                Button(action: {
-                    editingTarget = EditTarget(index: index, key: entry.key, value: entry.value)
-                }) {
-                    Label("Rename or Change Type", systemImage: "pencil")
-                }
+                dictionaryContextMenu(at: index, entry: entry)
             }
         } else {
             Button(action: {
                 editingTarget = EditTarget(index: index, key: entry.key, value: entry.value)
             }) {
-                PlistRowView(title: entry.key, value: entry.value)
+                PlistRowView(title: entry.key, value: entry.value, showEditChevron: true)
             }
             .buttonStyle(PlainButtonStyle())
+            .contextMenu {
+                dictionaryContextMenu(at: index, entry: entry)
+            }
         }
     }
 
@@ -204,14 +206,10 @@ struct PlistEditorView: View {
                     onMutate: onMutate
                 )
             ) {
-                PlistRowView(title: label, value: node.value)
+                PlistRowView(title: label, value: node.value, showEditChevron: false)
             }
             .contextMenu {
-                Button(action: {
-                    editingTarget = EditTarget(index: index, key: nil, value: node.value)
-                }) {
-                    Label("Change Type", systemImage: "pencil")
-                }
+                arrayContextMenu(at: index, node: node)
             }
         } else if case .array = node.value {
             NavigationLink(
@@ -221,23 +219,131 @@ struct PlistEditorView: View {
                     onMutate: onMutate
                 )
             ) {
-                PlistRowView(title: label, value: node.value)
+                PlistRowView(title: label, value: node.value, showEditChevron: false)
             }
             .contextMenu {
-                Button(action: {
-                    editingTarget = EditTarget(index: index, key: nil, value: node.value)
-                }) {
-                    Label("Change Type", systemImage: "pencil")
-                }
+                arrayContextMenu(at: index, node: node)
             }
         } else {
             Button(action: {
                 editingTarget = EditTarget(index: index, key: nil, value: node.value)
             }) {
-                PlistRowView(title: label, value: node.value)
+                PlistRowView(title: label, value: node.value, showEditChevron: true)
             }
             .buttonStyle(PlainButtonStyle())
+            .contextMenu {
+                arrayContextMenu(at: index, node: node)
+            }
         }
+    }
+
+    @ViewBuilder
+    private func dictionaryContextMenu(at index: Int, entry: PlistEntry) -> some View {
+        Button(action: {
+            editingTarget = EditTarget(index: index, key: entry.key, value: entry.value)
+        }) {
+            Label("Edit Key & Value", systemImage: "pencil")
+        }
+
+        Button(action: {
+            UIPasteboard.general.string = entry.key
+            triggerHaptic(.light)
+        }) {
+            Label("Copy Key", systemImage: "key")
+        }
+
+        Button(action: {
+            UIPasteboard.general.string = entry.value.summary
+            triggerHaptic(.light)
+        }) {
+            Label("Copy Value", systemImage: "doc.on.doc")
+        }
+
+        Button(action: {
+            duplicateDictionaryEntry(at: index)
+        }) {
+            Label("Duplicate", systemImage: "plus.square.on.square")
+        }
+
+        Button(action: {
+            deleteSingleDictionaryEntry(at: index)
+        }) {
+            Label("Delete", systemImage: "trash")
+        }
+    }
+
+    @ViewBuilder
+    private func arrayContextMenu(at index: Int, node: PlistNode) -> some View {
+        Button(action: {
+            editingTarget = EditTarget(index: index, key: nil, value: node.value)
+        }) {
+            Label("Edit Value", systemImage: "pencil")
+        }
+
+        Button(action: {
+            UIPasteboard.general.string = node.value.summary
+            triggerHaptic(.light)
+        }) {
+            Label("Copy Value", systemImage: "doc.on.doc")
+        }
+
+        Button(action: {
+            duplicateArrayItem(at: index)
+        }) {
+            Label("Duplicate", systemImage: "plus.square.on.square")
+        }
+
+        Button(action: {
+            deleteSingleArrayItem(at: index)
+        }) {
+            Label("Delete", systemImage: "trash")
+        }
+    }
+
+    private func triggerHaptic(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
+        let generator = UIImpactFeedbackGenerator(style: style)
+        generator.impactOccurred()
+    }
+
+    private func duplicateDictionaryEntry(at index: Int) {
+        guard case .dictionary(var entries) = nodeValue, entries.indices.contains(index) else { return }
+        let source = entries[index]
+        var copyKey = "\(source.key) Copy"
+        var counter = 2
+        let existing = Set(entries.map { $0.key })
+        while existing.contains(copyKey) {
+            copyKey = "\(source.key) Copy \(counter)"
+            counter += 1
+        }
+        entries.append(PlistEntry(key: copyKey, value: source.value))
+        entries.sort { $0.key.localizedCaseInsensitiveCompare($1.key) == .orderedAscending }
+        nodeValue = .dictionary(entries)
+        triggerHaptic(.medium)
+        onMutate()
+    }
+
+    private func duplicateArrayItem(at index: Int) {
+        guard case .array(var items) = nodeValue, items.indices.contains(index) else { return }
+        items.insert(PlistNode(value: items[index].value), at: index + 1)
+        nodeValue = .array(items)
+        triggerHaptic(.medium)
+        onMutate()
+    }
+
+    private func deleteSingleDictionaryEntry(at index: Int) {
+        guard case .dictionary(var entries) = nodeValue, entries.indices.contains(index) else { return }
+        entries.remove(at: index)
+        nodeValue = .dictionary(entries)
+        triggerHaptic(.medium)
+        onMutate()
+    }
+
+    private func deleteSingleArrayItem(at index: Int) {
+        guard case .array(var items) = nodeValue, items.indices.contains(index) else { return }
+        items.remove(at: index)
+        nodeValue = .array(items)
+        triggerHaptic(.medium)
+        onMutate()
     }
 
     private func dictionaryEntryBinding(at index: Int) -> Binding<PlistValue> {
