@@ -93,8 +93,11 @@ struct HomeView: View {
             }
         )
         .background(
-            Color.clear.sheet(item: $xmlPreviewItem) { item in
+            Color.clear.sheet(item: $xmlPreviewItem, onDismiss: {
+                xmlPreviewItem = nil
+            }) { item in
                 RawXMLPreviewView(xmlText: item.xmlText, formatLabel: item.formatLabel)
+                    .id(item.id)
             }
         )
         .background(

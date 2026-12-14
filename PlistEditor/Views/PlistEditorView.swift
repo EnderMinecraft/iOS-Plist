@@ -33,7 +33,9 @@ struct PlistEditorView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingAddSheet) {
+        .sheet(isPresented: $showingAddSheet, onDismiss: {
+            showingAddSheet = false
+        }) {
             AddItemSheet(
                 requiresKey: isDictionary,
                 existingKeys: existingDictionaryKeys,
@@ -42,7 +44,9 @@ struct PlistEditorView: View {
                 }
             )
         }
-        .sheet(item: $editingTarget) { target in
+        .sheet(item: $editingTarget, onDismiss: {
+            editingTarget = nil
+        }) { target in
             NodeDetailEditorView(
                 initialKey: target.key,
                 initialValue: target.value,
@@ -51,6 +55,12 @@ struct PlistEditorView: View {
                     updateEntry(at: target.index, key: updatedKey, value: updatedValue)
                 }
             )
+            .id(target.id)
+            .onDisappear {
+                if editingTarget?.id == target.id {
+                    editingTarget = nil
+                }
+            }
         }
     }
 
